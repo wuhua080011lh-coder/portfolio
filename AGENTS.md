@@ -11,10 +11,12 @@
 
 ## 文件与构建
 
-- 页面：`index.html`（作品集首页）、`resume.html`（可打印简历）。
-- 素材：不存副本。`media.json` 是白名单，路径相对 `../自我介绍网站/绝区零风格版/`；构建时按白名单读取、转 WebP、清除元数据。
-- 构建：`python build_deploy.py <输出目录>`。素材缺失直接失败，不发布缺图版本。
-- 部署：Trae 站点 `37mjayfc1uzlfvyt4vq`，域名 `kongmeng.traesite.cn`，公开访问。
+- 仓库同时托管在 GitHub（`wuhua080011lh-coder/portfolio`，公开）与 Trae 站点（`kongmeng.traesite.cn`，公开）。
+- 根目录是**构建产物**：`index.html`、`resume.html`、`zzz-assets/*.webp`、`.nojekyll`，GitHub Pages 直接从这里取。
+- `src/` 是源文件：`index.html`、`resume.html`（引用 `.png`）、`media.json` 白名单、`build_deploy.py`。
+- 素材：不存副本。`media.json` 路径相对 `../自我介绍网站/绝区零风格版/`；构建时按白名单读取、转 WebP、清除元数据。
+- 构建：`python src/build_deploy.py <输出目录>`，再把产物覆盖到仓库根。素材缺失直接失败。
+- 发布：仓库根改动后 `git add -A && git commit && git push`，Pages 自动重建；Trae 站点用构建产物创建新部署。
 
 ## 内容规则
 
