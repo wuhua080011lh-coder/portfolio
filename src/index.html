@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空梦 · 求职作品集 | 产品运营 · AI 应用</title>
+<meta name="description" content="五邑大学计算机类大二学生空梦的求职作品集：校园零食店商业闭环、自媒体矩阵、个人官网、飞书 Agent、自研游戏引擎。2027 年寒暑假全职实习，广州/深圳。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="空梦 · 求职作品集 | 产品运营 · AI 应用">
+<meta property="og:description" content="五个可复述的商业与技术项目：零食店闭环、自媒体矩阵、个人官网、飞书 Agent、4000 行自研引擎。">
+<meta property="og:image" content="https://kongmeng.traesite.cn/zzz-assets/official-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171717'/%3E%3Crect x='6' y='30' width='52' height='10' fill='%23d7f900'/%3E%3Ctext x='32' y='28' font-size='22' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E空%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #ededed;
+  --card: #ffffff;
+  --dark: #171717;
+  --ink: #101010;
+  --text: #1a1a1a;
+  --text-2: #5a5a5a;
+  --text-3: #8a8a8a;
+  --line: #d8d8d8;
+  --lime: #d7f900;
+  --lime-ink: #3d4a00;
+  --radius: 3px 26px 3px 3px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  font-size: 15px;
+}
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+/* 顶部 */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--dark);
+  border-bottom: 3px solid var(--lime);
+}
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; margin-right: auto; }
+.brand img { width: 34px; height: 34px; object-fit: contain; }
+.brand strong { font-size: 17px; letter-spacing: .04em; }
+.brand small { display: block; font-size: 11px; color: #9d9d9d; font-weight: 400; letter-spacing: .06em; }
+.topnav { display: flex; gap: 6px; flex-wrap: wrap; }
+.topnav a { color: #d9d9d9; text-decoration: none; font-size: 13px; padding: 7px 12px; border-radius: 4px; }
+.topnav a:hover { color: var(--lime); background: rgba(215, 249, 0, .08); }
+.btn-resume {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--lime); color: #101010; text-decoration: none;
+  font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 4px 14px 4px 4px;
+}
+.btn-resume:hover { filter: brightness(1.06); }
+
+/* 首屏 */
+.hero { padding: 34px 0 8px; }
+.hero-card {
+  background: var(--dark); color: #fff; border-radius: var(--radius);
+  border-bottom: 6px solid var(--lime);
+  padding: 38px 38px 30px;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 30px; align-items: center; position: relative; overflow: hidden;
+}
+.hero-card::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 12px, transparent 12px 24px);
+  pointer-events: none;
+}
+.kicker { display: inline-block; font-size: 11px; letter-spacing: .18em; color: var(--lime); border: 1px solid rgba(215,249,0,.45); border-radius: 2px; padding: 3px 9px; }
+.hero-card h1 { font-size: 40px; margin: 14px 0 6px; letter-spacing: .02em; line-height: 1.2; }
+.hero-card h1 span { font-size: 15px; font-weight: 400; color: #b9b9b9; margin-left: 10px; letter-spacing: .04em; }
+.lead { font-size: 15px; color: #d7d7d7; margin: 0 0 20px; max-width: 560px; }
+.lead b { color: var(--lime); font-weight: 600; }
+.facts { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 14px; font-size: 13.5px; margin: 0 0 22px; }
+.facts dt { color: #8f8f8f; letter-spacing: .06em; }
+.facts dd { margin: 0; color: #efefef; }
+.facts dd b { color: var(--lime); font-weight: 600; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-primary { display: inline-flex; align-items: center; min-height: 42px; padding: 0 22px; background: var(--lime); color: #101010; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 4px; border: 1px solid var(--lime); }
+.btn-ghost { display: inline-flex; align-items: center; min-height: 42px; padding: 0 20px; color: #e6e6e6; text-decoration: none; font-size: 14px; border: 1px solid rgba(255,255,255,.28); border-radius: 4px; }
+.btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+.hero-art { margin: 0; }
+.hero-art img { width: 100%; height: auto; display: block; border-radius: 2px 18px 2px 2px; }
+.hero-art figcaption { font-size: 10px; color: #8a8a8a; text-align: right; margin-top: 6px; }
+.hero-art figcaption a { color: #a8a8a8; }
+
+/* 区块标题 */
+.section { padding: 46px 0 8px; }
+.section-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.section-head h2 { font-size: 24px; margin: 0; letter-spacing: .02em; position: relative; padding-left: 14px; }
+.section-head h2::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 6px; background: var(--lime); border-radius: 1px; }
+.section-head .count { font-size: 12px; color: var(--text-3); letter-spacing: .08em; }
+.section-note { color: var(--text-2); font-size: 13.5px; margin: 0 0 22px; }
+
+/* 项目卡 */
+.case {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px 26px 22px; margin-bottom: 16px; position: relative;
+}
+.case::after { content: ""; position: absolute; right: 0; top: 0; width: 74px; height: 74px; background: repeating-linear-gradient(135deg, #f0f0f0 0 5px, transparent 5px 10px); border-radius: 0 26px 0 0; }
+.case-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.case-no { font-size: 12px; font-weight: 700; color: var(--lime-ink); background: var(--lime); padding: 2px 8px; border-radius: 2px; letter-spacing: .06em; }
+.case h3 { margin: 0; font-size: 19px; line-height: 1.4; }
+.case-tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 16px; }
+.tag { font-size: 11.5px; color: var(--text-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.tag.main { color: #3d4a00; border-color: rgba(61,74,0,.25); background: rgba(215,249,0,.35); font-weight: 600; }
+.case-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.case-body h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: .12em; color: var(--text-3); font-weight: 700; }
+.case-body p { margin: 0; font-size: 13.8px; color: var(--text-2); line-height: 1.8; }
+.case-body p b { color: var(--text); font-weight: 600; }
+.metrics { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.metric { min-width: 96px; }
+.metric strong { display: block; font-size: 20px; line-height: 1.3; color: var(--ink); letter-spacing: .01em; }
+.metric span { font-size: 11.5px; color: var(--text-3); }
+
+/* 能力 */
+.ability-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ability { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+.ability h3 { margin: 0 0 8px; font-size: 15.5px; display: flex; align-items: center; gap: 9px; }
+.ability h3 i { width: 8px; height: 18px; background: var(--lime); display: inline-block; border-radius: 1px; }
+.ability p { margin: 0; font-size: 13.5px; color: var(--text-2); }
+
+/* 联系 */
+.contact { background: var(--dark); color: #fff; border-radius: var(--radius); border-bottom: 6px solid var(--lime); padding: 32px 34px; margin-bottom: 40px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 22px; align-items: center; }
+.contact h2 { margin: 0 0 10px; font-size: 22px; }
+.contact p { margin: 0; color: #cfcfcf; font-size: 14px; }
+.contact .mail { color: var(--lime); text-decoration: none; font-size: 17px; font-weight: 700; letter-spacing: .01em; border-bottom: 1px solid rgba(215,249,0,.5); }
+.contact .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.contact .links a { font-size: 13px; color: #e2e2e2; text-decoration: none; border: 1px solid rgba(255,255,255,.24); border-radius: 4px; padding: 7px 14px; }
+.contact .links a:hover { border-color: var(--lime); color: var(--lime); }
+
+footer { padding: 0 0 44px; color: var(--text-3); font-size: 12px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 880px) {
+  .hero-card { grid-template-columns: 1fr; padding: 28px 22px 24px; gap: 22px; }
+  .hero-card h1 { font-size: 32px; }
+  .hero-art { order: -1; max-width: 320px; }
+  .case-body { grid-template-columns: 1fr; gap: 14px; }
+  .ability-grid { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: 1fr; padding: 26px 22px; }
+  .case { padding: 22px 18px 18px; }
+  .section { padding: 34px 0 6px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <img src="zzz-assets/evelyn-sticker.png" alt="" aria-hidden="true">
+      <span><strong>空梦</strong><small>求职作品集 · 产品运营 / AI 应用</small></span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#work">项目</a>
+      <a href="#ability">能力</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <a class="btn-resume" href="resume.html">简历 ↓</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero" aria-label="个人定位">
+      <div class="hero-card">
+        <div>
+          <span class="kicker">2027 寒假起 · 全职实习</span>
+          <h1>空梦<span>五邑大学 · 计算机类 · 大二</span></h1>
+          <p class="lead">我用<b>商业闭环</b>验证想法，用 <b>AI 工作流</b>把一个人的产能放大：从宿舍楼零食店跑到月净利 4000+，到 160 人社群、日更内容、自研引擎与自动化站点。</p>
+          <dl class="facts">
+            <dt>意向</dt>
+            <dd><b>产品运营</b>（主线）· AI 应用（副线）</dd>
+            <dt>时间</dt>
+            <dd>寒暑假可全职实习，学期中可远程</dd>
+            <dt>城市</dt>
+            <dd>广州 / 深圳</dd>
+            <dt>邮箱</dt>
+            <dd><a href="mailto:3175454297@qq.com" style="color:var(--lime)">3175454297@qq.com</a></dd>
+          </dl>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#work">看 5 个项目</a>
+            <a class="btn-ghost" href="resume.html">打开简历</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img src="zzz-assets/official-hero.png" alt="绝区零官网狡兔屋首屏原画" width="1921" height="1537">
+          <figcaption><a href="https://zenless.hoyoverse.com/zh-cn/main" target="_blank" rel="noopener noreferrer">视觉参考 · 绝区零官网原画</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-label="项目">
+      <div class="section-head">
+        <h2>项目</h2>
+        <span class="count">5 个 · 按商业闭环优先</span>
+      </div>
+      <p class="section-note">每个项目按「背景 → 做法 → 结果」陈述，数字均来自实际运营记录。仓库与截图正在整理，细节可当面演示。</p>
+
+      <article class="case">
+        <div class="case-top"><span class="case-no">01</span><h3>校园零食店：跑通商业闭环</h3></div>
+        <div class="case-tags"><span class="tag main">产品运营</span><span class="tag">商业验证</span><span class="tag">社群运营</span></div>
+        <div class="case-body">
+          <div><h4>背景</h4><p>宿舍楼夜间买不到东西，便利店关门早、外卖起送价高。</p></div>
+          <div><h4>做法</h4><p>只做<b>宿舍楼即时零售</b>：选品压到 100+，桶装泡面优先；定价用心理学——<b>2.99 而不是 3</b>；把复购沉淀到社群做预订单。</p></div>
+          <div><h4>结果</h4><p>社群 <b>160 人</b>，日均 <b>20 单</b>，形成从选品、定价、履约到复购的完整闭环。</p></div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>¥4000+</strong><span>月净利</span></div>
+          <div class="metric"><strong>160</strong><span>社群成员</span></div>
+          <div class="metric"><strong>20 单/天</strong><span>日均订单</span></div>
+          <div class="metric"><strong>100+</strong><span>在售 SKU</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><span class="case-no">02</span><h3>自媒体矩阵：把成长过程变成内容资产</h3></div>
+        <div class="case-tags"><span class="tag main">内容运营</span><span class="tag">公众号</span><span class="tag">短视频</span></div>
+        <div class="case-body">
+          <div><h4>背景</h4><p>做了很多事但没有沉淀，学习成果无法被别人看见。</p></div>
+          <div><h4>做法</h4><p>公众号「繁星空梦」尽量<b>日更</b>成长记录；抖音「繁星空梦」发 17 条作品；B站「无限进步的空梦」做长内容。三个平台分工：图文讲方法，短视频讲结果。</p></div>
+          <div><h4>结果</h4><p>形成可持续的日更节奏，内容反哺个人官网的数据源；公开目标：大三结束前做到 1 万粉。</p></div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>日更</strong><span>公众号节奏</span></div>
+          <div class="metric"><strong>17 条</strong><span>抖音作品</span></div>
+          <div class="metric"><strong>3 平台</strong><span>图文 + 短视频 + 长视频</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><span class="case-no">03</span><h3>个人官网 3.0：把自我介绍做成资讯产品</h3></div>
+        <div class="case-tags"><span class="tag">产品设计</span><span class="tag">前端实现</span><span class="tag">性能优化</span></div>
+        <div class="case-body">
+          <div><h4>背景</h4><p>传统个人主页只是静态简历，访客没有理由停留。</p></div>
+          <div><h4>做法</h4><p>参考 AIHOT 的信息流范式重构：<b>日期分组动态流</b>、个人热点榜、含金量评分；自己写构建脚本做图片 WebP 化与元数据清理。</p></div>
+          <div><h4>结果</h4><p>单页站点完成从 <b>290 MB</b> 素材到 <b>9.5 MB</b> 部署包的压缩，首屏 HTML 从 705 KB 降到 177 KB。</p></div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>9.5 MB</strong><span>部署包体积</span></div>
+          <div class="metric"><strong>-75%</strong><span>首屏 HTML</span></div>
+          <div class="metric"><strong>0→1</strong><span>独立完成</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><span class="case-no">04</span><h3>飞书 Agent 闭环：让个人数据自动流转</h3></div>
+        <div class="case-tags"><span class="tag">AI 应用</span><span class="tag">API 集成</span><span class="tag">自动化</span></div>
+        <div class="case-body">
+          <div><h4>背景</h4><p>头像、资料、文档分散在飞书与官网两套系统，每次都要手动同步。</p></div>
+          <div><h4>做法</h4><p>用飞书 <b>OpenAPI</b> 拉取头像与个人资料，接入站点构建流程，实现个人数据源与官网的自动流转。</p></div>
+          <div><h4>结果</h4><p>官网资料不再手工维护，形成「飞书产出 → 站点展示」的稳定链路；这套方法后来复用到内容与知识库。</p></div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>OpenAPI</strong><span>飞书集成</span></div>
+          <div class="metric"><strong>自动</strong><span>资料同步</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><span class="case-no">05</span><h3>飞机大战：4000 行自研游戏引擎</h3></div>
+        <div class="case-tags"><span class="tag">工程能力</span><span class="tag">游戏引擎</span><span class="tag">交付管理</span></div>
+        <div class="case-body">
+          <div><h4>背景</h4><p>想验证自己能不能不依赖引擎，从零交付一个完整可玩的游戏。</p></div>
+          <div><h4>做法</h4><p>拆成 <b>20 个阶段</b>逐段交付：状态机、阵营化弹幕、AABB 碰撞、<b>WebAudio 程序化配乐</b>（不依赖音频文件）。</p></div>
+          <div><h4>结果</h4><p>完成 12 关卡、6 角色、5 类敌机与 Boss 二阶段弹幕，全程自研、无第三方引擎。</p></div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>4000 行</strong><span>自研引擎</span></div>
+          <div class="metric"><strong>20 阶段</strong><span>分阶段交付</span></div>
+          <div class="metric"><strong>12 关卡</strong><span>完整可玩</span></div>
+          <div class="metric"><strong>6 角色</strong><span>5 类敌机 + Boss</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="ability" aria-label="能力与方法">
+      <div class="section-head"><h2>能力与方法</h2></div>
+      <p class="section-note">下面四条不是形容词，是我实际在用的工作方式。</p>
+      <div class="ability-grid">
+        <div class="ability">
+          <h3><i></i>第一性原理拆解</h3>
+          <p>先拆到供需、成本和约束，再决定做不做。零食店不是「卖东西」，是「宿舍楼夜间即时零售」这一个具体场景。</p>
+        </div>
+        <div class="ability">
+          <h3><i></i>对抗式审查</h3>
+          <p>每个方案先找能推翻它的证据，再执行。写复盘时专门记录「自欺欺人的部分」，避免用努力掩盖错误判断。</p>
+        </div>
+        <div class="ability">
+          <h3><i></i>AI 工作流</h3>
+          <p>每天 5–8 小时深度使用 AI，把重复劳动固化成脚本与 Agent：图片批处理、内容归档、数据同步都交给自动化。</p>
+        </div>
+        <div class="ability">
+          <h3><i></i>内容与数据</h3>
+          <p>日更公众号、做短视频，同时用站内数据（热点榜、评分、访客路径）反过来决定下一期写什么。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-label="联系方式">
+      <div class="contact">
+        <div>
+          <h2>想聊聊？</h2>
+          <p>2027 年寒假起可全职实习，广州、深圳可到岗，学期中接受远程协作。<br>产品运营、AI 应用、内容增长方向都欢迎。</p>
+          <div class="links">
+            <a href="https://github.com/wuhua080011lh-coder" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.douyin.com/user/MS4wLjABAAAACaR08vuOa870HnmMksHWmcIvVrXqoE-eGTvyzzhF9VIkxA0t9FUFF7ezalX5WtHg" target="_blank" rel="noopener noreferrer">抖音 · 繁星空梦</a>
+            <a href="resume.html">查看简历</a>
+          </div>
+        </div>
+        <div>
+          <a class="mail" href="mailto:3175454297@qq.com">3175454297@qq.com</a>
+          <p style="margin-top:8px;font-size:12px;color:#9a9a9a">通常 24 小时内回复</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>空梦 · 求职作品集 · 2026.11</span>
+    <span>本站为求职用途，与个人生活流站点相互独立</span>
+  </div>
+</footer>
+
+</body>
+</html>
