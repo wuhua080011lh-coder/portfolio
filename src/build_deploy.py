@@ -71,6 +71,11 @@ def main() -> int:
             html = html.replace(old, new)
         (out / page.name).write_text(html, encoding="utf-8")
 
+    # 飞机大战 demo：整目录原样复制，图片不做转码（引擎按 .png 路径加载）
+    game = REPO_ROOT / "game"
+    if game.is_dir():
+        shutil.copytree(game, out / "game")
+
     files = [p for p in out.rglob("*") if p.is_file()]
     total = sum(p.stat().st_size for p in files)
     print(

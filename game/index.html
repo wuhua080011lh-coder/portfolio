@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="PW8xuxTHAq8UVruQI2B5Dz">
+<head data-page-node-id="fecmVm89hDUxcGm9KpFsXs">
+    <meta charset="UTF-8" data-page-node-id="nw5Et5I9liAOF8UW1ajEXL">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="Ik0iYSeGn3nniHdFzoh6gk">
+    <title>飞机大战 - 星际空战</title>
+    <link rel="stylesheet" href="style.css?v=18" data-page-node-id="6W5UADXiUWke6J27OhhclM">
+</head>
+<body data-page-node-id="uRrn3BrnsuvyYGrBDQHNxg">
+    <div class="floating-ship ship1" data-page-node-id="kg8gBkdM7oifkMf3NDpGBo">🚀</div>
+    <div class="floating-ship ship2" data-page-node-id="AiBMMdBelOyAqHdUh1d1bX">🛸</div>
+    <div class="floating-ship ship3" data-page-node-id="Ov7ZUGmCLsG18FlkaQFADm">✈️</div>
+
+    <div id="startScreen" class="screen" data-page-node-id="oERSv5l26BDeyS7xFfqEc0">
+        <div class="volume-control" id="menuVolumeControl">
+            <span class="volume-icon">🔊</span>
+            <input type="range" id="menuVolumeSlider" min="0" max="100" step="5" value="50" class="volume-slider">
+        </div>
+        <div class="menu-container" data-page-node-id="JEwGGcJUUGVub02I8YVdMp">
+            <h1 id="gameTitle" data-page-node-id="Tcs4LrtyL24ctrrinVp4gp">星际空战</h1>
+            <p id="gameSubtitle" data-page-node-id="q8ljYPTQBvACEJzmcc3TBS">太空激战 一触即发</p>
+            
+            <div class="username-section" data-page-node-id="5wuawd4Fb05youCsPHygjV">
+                <input type="text" id="usernameInput" placeholder="请输入你的名字" maxlength="12" data-page-node-id="gk9UbpILyVlhvD2YUqxpHR">
+                <div id="usernameError" class="error hidden" data-page-node-id="f8RbUO73AOGFNnk4DUnGaQ">请输入用户名</div>
+            </div>
+            
+            <div class="menu-buttons" data-page-node-id="C3qmxdIXSQcGoJCA7m2jQt">
+                <button id="playBtn" class="btn btn-primary" data-page-node-id="XZqzYXEtE783GAHL8CNHGH">开始游戏</button>
+                <button id="coopBtn" class="btn btn-secondary" data-page-node-id="8EL0yTHPJ7NRSnJpcVNEhG">双人模式</button>
+                <button id="hangarBtn" class="btn btn-secondary">🔧 机库强化</button>
+                <button id="leaderboardBtn" class="btn btn-secondary" data-page-node-id="09VPzu0zJEv93NpPiAKtNI">排行榜</button>
+                <button id="achievementBtn" class="btn btn-tertiary" data-page-node-id="EP7JyTcmBd8K5EMyHln5Qj">成就展馆</button>
+                <button id="settingsBtn" class="btn btn-tertiary">⚙️ 设置</button>
+                <button id="helpBtn" class="btn btn-tertiary" data-page-node-id="Ye2JWrZ40nO7rYvzFQY9Zk">操作说明</button>
+            </div>
+        </div>
+        
+        <div id="helpModal" class="modal hidden" data-page-node-id="R3lsHGlw2dKHwKJs5TZvcO">
+            <div class="modal-content" data-page-node-id="kumv35R5DknKvXM7WAiHSl">
+                <h3 data-page-node-id="keZwLQbrH0yYI6uBIaXXEN">📖 操作说明</h3>
+                <div class="controls-list" data-page-node-id="NBiRo85TTSlEP3DzLrkVEk">
+                    <div data-page-node-id="u6yW8zlNcYF9KCxz10MMg9">⬆️ ⬇️ ⬅️ ➡️ 或 WASD - 移动飞机</div>
+                    <div data-page-node-id="AGbgwD5VvLv4mP8BwvxMHA">普通攻击 - 自动发射，专注走位（空格仍可手动开火）</div>
+                    <div>🖱️ 鼠标/手指按住拖动 - 移动飞机（自动开火，单人模式）</div>
+                    <div data-page-node-id="IWYFFT5UCXEwBvohThMnrT">Q - 角色专属技能</div>
+                    <div data-page-node-id="C1bEsUwtaMGj14juI2ga51">E - 清屏技能</div>
+                    <div data-page-node-id="EJXonCHCBXJBW7C8B90a4Y">R - 时间减缓</div>
+                    <div data-page-node-id="jQQgyMdGr0GnPJ2zDz8WCE">F - 双发模式</div>
+                </div>
+                <button id="backToMenuBtn" class="btn btn-primary" data-page-node-id="WKyT4iKLGLj0R9PwH1TVPo">返回</button>
+            </div>
+        </div>
+
+        <div id="settingsModal" class="modal hidden">
+            <div class="modal-content settings-content">
+                <h3>⚙️ 游戏设置</h3>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <label for="settingVolume">音效音量</label>
+                        <div class="setting-control">
+                            <input type="range" id="settingVolume" min="0" max="100" step="5" value="50">
+                            <span id="settingVolumeValue" class="setting-value">50%</span>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="settingMusicVolume">音乐音量</label>
+                        <div class="setting-control">
+                            <input type="range" id="settingMusicVolume" min="0" max="100" step="5" value="60">
+                            <span id="settingMusicVolumeValue" class="setting-value">60%</span>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="settingMuted">静音</label>
+                        <div class="setting-control">
+                            <input type="checkbox" id="settingMuted">
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="settingQuality">画质</label>
+                        <div class="setting-control">
+                            <select id="settingQuality">
+                                <option value="high">高（完整特效）</option>
+                                <option value="medium">中（均衡）</option>
+                                <option value="low">低（流畅优先）</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="settingShake">屏幕震动</label>
+                        <div class="setting-control">
+                            <input type="checkbox" id="settingShake" checked>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="settingKeyScheme">移动键位（玩家1）</label>
+                        <div class="setting-control">
+                            <select id="settingKeyScheme">
+                                <option value="both">方向键 + WASD</option>
+                                <option value="arrows">仅方向键</option>
+                                <option value="wasd">仅 WASD</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-hint">设置自动保存，死亡或重启游戏后依然生效</div>
+                </div>
+                <button id="settingsCloseBtn" class="btn btn-primary">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="characterScreen" class="screen hidden" data-page-node-id="nPcFbvxwRNTUyegpwcZom1">
+        <div class="screen-header" data-page-node-id="qjT2goTcnnGyF00kiu93uR">
+            <h2 data-page-node-id="Q6Dpwb6FQybqzXlTNCe1qf">🚀 选择战机</h2>
+            <button id="charBackBtn" class="btn btn-back" data-page-node-id="kyMSylj1MbHUROmgvu1BtB">← 返回</button>
+        </div>
+        <div id="characterGrid" class="grid-container" data-page-node-id="bj3ThC0IvrFVsabAylHbbm"></div>
+    </div>
+
+    <div id="levelScreen" class="screen hidden" data-page-node-id="SENjKcND7G3oYbbHAwM7fE">
+        <div class="screen-header" data-page-node-id="SWr5vp2PzeFWHBA1DPqw3u">
+            <h2 data-page-node-id="QFwhcThRPqO9ShkNjitFnS">🎯 选择关卡</h2>
+            <button id="levelBackBtn" class="btn btn-back" data-page-node-id="QLTJuY7sC9Ez4JSOGUlKea">← 返回</button>
+        </div>
+        <div id="levelGrid" class="grid-container" data-page-node-id="didPD16oAHXKpU9lYK4NQQ"></div>
+    </div>
+
+    <div id="gameScreen" class="screen hidden" data-page-node-id="nCSNM1p929kCBxFs83yVUX">
+        <div id="gameCinema" class="game-cinema">
+            <div class="game-hud" data-page-node-id="qtOjow5Fv8Ky0diuw73LHP">
+            <div class="hud-left" data-page-node-id="IdsrBAAt0G6OHLBPp14nvD">
+                <span data-page-node-id="QkK7brWas2IJ5ELCcdjNlT">得分: <span id="hudScore" data-page-node-id="sAwS5RKyawnAQOZ906F1eV">0</span></span>
+                <div class="hp-bar-wrap" id="hpWrapP1" title="玩家1 生命">
+                    <span class="hp-tag">P1</span>
+                    <div class="hp-bar"><div class="hp-fill" id="hpFillP1"></div></div>
+                </div>
+                <div class="hp-bar-wrap hidden" id="hpWrapP2" title="玩家2 生命">
+                    <span class="hp-tag hp-tag-p2">P2</span>
+                    <div class="hp-bar"><div class="hp-fill" id="hpFillP2"></div></div>
+                </div>
+                <span id="hudPower">火力 Lv.1</span>
+                <span id="hudCombo" class="combo-display" style="display: none;" data-page-node-id="wrwX0cnpIFmgAngNftfTF2">0 连击!</span>
+            </div>
+            <div class="hud-center" data-page-node-id="UGpSUWS4IBoSfjA8B8qbYb">
+                <span id="hudLevel" data-page-node-id="EDfY9wIeGbnexRawPlP51K">关卡</span>
+                <span id="hudProgress" data-page-node-id="wSC7yAa00lTxCfSUartQW8">0/0</span>
+            </div>
+            <div class="hud-right" data-page-node-id="62rczsiqPyxW7qtUvoAorT">
+                <span id="hudFps" class="fps-display" data-page-node-id="3ngBT3UTOEZpzydkPoaQlO">60 FPS</span>
+                <div class="skill-cooldown" id="cooldown-q" title="角色技能" data-page-node-id="foXdcPRHOErlAOMGYb3a9X">Q</div>
+                <div class="skill-cooldown" id="cooldown-e" title="清屏" data-page-node-id="qFMWZB2dR9HeBdnrkaxkl8">E</div>
+                <div class="skill-cooldown" id="cooldown-r" title="时间减缓" data-page-node-id="bO5JT29w5l2Sp3v3T8IJfJ">R</div>
+                <div class="skill-cooldown" id="cooldown-f" title="双发" data-page-node-id="ahnISjfSHTiu9lp4o4jC2D">F</div>
+            </div>
+        </div>
+            <canvas id="gameCanvas" width="480" height="720" data-page-node-id="37AfRB1dTZaGgEafPTLcsN"></canvas>
+        </div>
+    </div>
+
+    <div id="resultScreen" class="screen hidden" data-page-node-id="kGld3ZZatxftNZd2zIRyOh">
+        <div class="result-container" data-page-node-id="3MUjOgoCz9VfAnbzSewPHU">
+            <h1 id="resultTitle" data-page-node-id="4Dhnsu4CCfFyEX3G1StSI6">胜利！</h1>
+            
+            <div class="result-stats" data-page-node-id="mo0A9vnYVOh3n28uJWqO7b">
+                <div class="stat-item" data-page-node-id="SdRvKmDErSWhLKS22aVf6A">
+                    <span class="stat-label" data-page-node-id="6bR782jUx19LZG7IqYYnaD">得分</span>
+                    <span class="stat-value" id="resultScore" data-page-node-id="P9BTjBzm9LB5EzvWKeyIqF">0</span>
+                </div>
+                <div class="stat-item" data-page-node-id="CJY6whBVo7jaOWqW2Fc2pP">
+                    <span class="stat-label" data-page-node-id="CJLssUuFViaJabHMUrZMtV">击杀</span>
+                    <span class="stat-value" id="resultKills" data-page-node-id="aGmdZBhHmjX5SN6gG4Hu0d">0</span>
+                </div>
+                <div class="stat-item" data-page-node-id="9IbQqBokmzR6In2WR08l9o">
+                    <span class="stat-label" data-page-node-id="aFXntdTUQOwTamzaRJLXAq">关卡</span>
+                    <span class="stat-value" id="resultLevel" data-page-node-id="CADXfgS2yh0YztAYfBFIrJ">星际边境</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">金币</span>
+                    <span class="stat-value" id="resultGold">0</span>
+                </div>
+            </div>
+            
+            <div class="result-buttons" data-page-node-id="GsRC6qQpnO9BrgYJyE1rnF">
+                <button id="resultRestartBtn" class="btn btn-primary" data-page-node-id="NXpJ8B3gkuvTB3kB4Smy71">再来一局</button>
+                <button id="resultMenuBtn" class="btn btn-secondary" data-page-node-id="CjTDArFuTiuIy1r9P0pU5A">返回主菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="achievementScreen" class="screen hidden" data-page-node-id="44DLHJBbKcLCnssO3y7oPR">
+        <div class="screen-header" data-page-node-id="flstFIyDkQETA2kQBK5XjW">
+            <h2 data-page-node-id="PFzHCqdWW8cZ1fDaM04ilS">🎖️ 成就展馆</h2>
+            <button id="achievementBackBtn" class="btn btn-back" data-page-node-id="upPCsfNwHjhcwt8lBMl7k0">← 返回</button>
+        </div>
+        <div class="achievement-stats" data-page-node-id="NkK8VxUWYdwAtEikfkfRxk">
+            <div class="stat-box" data-page-node-id="KEhlsBr9oDawqrWa30i2av">
+                <span class="stat-number" id="achievementCount" data-page-node-id="8M8XjegzB7EwhUBYkMHytK">0</span>
+                <span class="stat-label" data-page-node-id="tm7Ns9nCg5TQoepkIx8Mkm">已解锁</span>
+            </div>
+            <div class="stat-box" data-page-node-id="lgWXlDjzfXAuh0iwaYUCon">
+                <span class="stat-number" id="totalAchievementCount" data-page-node-id="1jxOVIVZg5Y1iAgGlRDTDG">0</span>
+                <span class="stat-label" data-page-node-id="BDeihnS0j3WOvhlJo52qb4">总成就</span>
+            </div>
+        </div>
+        <div id="achievementGrid" class="achievement-grid" data-page-node-id="mY3EMcC3B2TvglfwgLzB8D"></div>
+    </div>
+
+    <div id="coopSelectScreen" class="screen hidden" data-page-node-id="E5NFNOoS5dkzqtZdIFnhW4">
+        <div class="screen-header" data-page-node-id="98Z87WDT8H0Ozh2DJ1Fcw0">
+            <h2 data-page-node-id="fFYF7EQ6MJXsIeja84VNNS">👥 双人模式 - 选择玩家2</h2>
+            <button id="coopBackBtn" class="btn btn-back" data-page-node-id="Z7gQRXjDonS0IPiTDwRVcH">← 返回</button>
+        </div>
+        <div class="coop-instructions" data-page-node-id="6DARI5hBTuc3kZuKocGLkm">
+            <p data-page-node-id="Q3FjBEEo5JEB0IY9dnLNwt">玩家1: WASD移动 + 自动射击（Q/E/R/F 技能）</p>
+            <p data-page-node-id="cSsGhbBFpdTZdx4kEO7ORE">玩家2: 方向键移动（IJKL 备选）+ 自动射击（U/O/P 技能）</p>
+            <p data-page-node-id="coopSettleHint">两架飞机均阵亡后才进入结算；受击后获得 1 秒无敌时间</p>
+        </div>
+        <div id="coopCharacterGrid" class="grid-container" data-page-node-id="uwLscrC585xbZYGlyMCnS4"></div>
+    </div>
+
+    <div id="hangarScreen" class="screen hidden">
+        <div class="screen-header">
+            <h2>🔧 机库强化</h2>
+            <button id="hangarBackBtn" class="btn btn-back">← 返回</button>
+        </div>
+        <div class="hangar-container">
+            <div class="hangar-gold">
+                <span>💰 金币</span>
+                <span id="hangarGold">0</span>
+            </div>
+            <div class="settings-hint">击落敌机获得金币，强化永久生效。每次强化 +10% 攻击 / +15% 血量 / -6% 射击间隔</div>
+            <div id="hangarUpgrades"></div>
+        </div>
+    </div>
+
+    <div id="leaderboardScreen" class="screen hidden" data-page-node-id="Y44tUfHW7S57uKiAS6dVH0">
+        <div class="screen-header" data-page-node-id="khFlg0PBABc7WExzLC1mCi">
+            <h2 data-page-node-id="twOQb7v2ATrOfEEvaT8UDa">🏆 排行榜</h2>
+            <button id="leaderboardBackBtn" class="btn btn-back" data-page-node-id="ebtFOVX4HB2kVwjTHJHjp0">← 返回</button>
+        </div>
+        <div class="leaderboard-container" data-page-node-id="ax0xy1Ufxr10UXyDr2i8zi">
+            <table id="leaderboardTable" data-page-node-id="q8w4QHAFnHQos0b9MhkuHT">
+                <thead data-page-node-id="UHKQTwZQz5SXID2pvJTlL3">
+                    <tr data-page-node-id="JyDCho6SoTUjqqB8fh2cau">
+                        <th data-page-node-id="K4AISyzUtD06qGkwYgfeCJ">排名</th>
+                        <th data-page-node-id="eZtnRmtJduOAvvGwjqjEBt">玩家</th>
+                        <th data-page-node-id="fujIC0SSyitn8Kv94I0Zhg">得分</th>
+                        <th data-page-node-id="qYiWQoYqsxny5poD5UxRfX">战机</th>
+                        <th data-page-node-id="J28zDz3UFrwo9fBgIbV5UB">关卡</th>
+                    </tr>
+                </thead>
+                <tbody data-page-node-id="7ObqATUl6DWNoXGGCQl6o5"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="gameData.js?v=18"></script>
+    <script src="musicEngine.js?v=18"></script>
+    <script src="gameEngine.js?v=18"></script>
+    <script src="uiSystem.js?v=18"></script>
+    <script src="main.js?v=18"></script>
+</body>
+</html>
