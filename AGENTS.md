@@ -12,10 +12,11 @@
 ## 文件与构建
 
 - 仓库同时托管在 GitHub（`wuhua080011lh-coder/portfolio`，公开）与 Trae 站点（`kongmeng.traesite.cn`，公开）。
-- 根目录是**构建产物**：`index.html`、`resume.html`、`zzz-assets/*.webp`、`.nojekyll`，GitHub Pages 直接从这里取。
+- 根目录是**构建产物**：`index.html`、`resume.html`、`resume.pdf`、`zzz-assets/*.webp`、`game/`、`.nojekyll`，GitHub Pages 直接从这里取。
 - `src/` 是源文件：`index.html`、`resume.html`（引用 `.png`）、`media.json` 白名单、`build_deploy.py`。
+- `game/` 是飞机大战试玩 demo（来源 `D:/桌面文件/浪尖AI学习项目/`），只保留运行必需文件，构建时整目录原样复制，不做图片转码。**不发布**：`.git`、`.obsidian`、`.claude`、`.claudian`、`tools/`、`__pycache__`、`*.bak`、`smoke_test.js`、`music_smoke_test.js`、`交接文档.md`、`技术文档.md`、`学习总结.md`、`images/boss/*_source.png`。
 - 素材：不存副本。`media.json` 路径相对 `../自我介绍网站/绝区零风格版/`；构建时按白名单读取、转 WebP、清除元数据。
-- 构建：`python src/build_deploy.py <输出目录>`，再把产物覆盖到仓库根。素材缺失直接失败。
+- 构建：`python src/build_deploy.py <输出目录>`，再把产物覆盖到仓库根；PDF 用 `msedge --headless --print-to-pdf` 从 `resume.html` 生成。
 - 发布：仓库根改动后 `git add -A && git commit && git push`，Pages 自动重建；Trae 站点用构建产物创建新部署。
 
 ## 内容规则
@@ -35,5 +36,6 @@
 
 ## 待补
 
-- 5 个项目的仓库 / 线上地址 / 截图（用户暂时无法提供）；补齐后给每张卡加「查看」入口与一张成果图。
-- 项目卡目前无外链，属于首版已知缺口。
+- 项目卡 01–04 仍缺仓库 / 线上地址 / 截图；补齐后按 05 的样式加「查看」入口与一张成果图。
+- 实习经历只有标题与时间（2026 暑假 · 自媒体运营实习），公司名称与具体职责待用户补充。
+- 抖音数据（68 条作品、4239 获赞）为 2026-11-29 抓取，变化后需重新抓取更新。
