@@ -254,10 +254,86 @@
         </div>
     </div>
 
+    <script>
+    /* __bgAudioPatch：页面切到后台/切换标签时挂起所有音频，返回时恢复，避免离开后仍在出声 */
+    (function () {
+        var NativeCtx = window.AudioContext || window.webkitAudioContext;
+        var contexts = [];
+        if (NativeCtx) {
+            var CtxWrap = function () {
+                var ctx = new (Function.prototype.bind.apply(NativeCtx, [null].concat(Array.prototype.slice.call(arguments))))();
+                contexts.push(ctx);
+                return ctx;
+            };
+            CtxWrap.prototype = NativeCtx.prototype;
+            window.AudioContext = CtxWrap;
+            window.webkitAudioContext = CtxWrap;
+        }
+
+        var NativeAudio = window.Audio;
+        var audios = [];
+        if (NativeAudio) {
+            var AudioWrap = function (src) {
+                var el = new NativeAudio(src);
+                audios.push(el);
+                return el;
+            };
+            AudioWrap.prototype = NativeAudio.prototype;
+            window.Audio = AudioWrap;
+        }
+
+        function suspendAll() {
+            contexts.forEach(function (ctx) { try { ctx.suspend(); } catch (e) {} });
+            audios.forEach(function (el) {
+                try {
+                    if (!el.paused) { el.__wasPlaying = true; el.pause(); }
+                } catch (e) {}
+            });
+        }
+
+        function resumeAll() {
+            contexts.forEach(function (ctx) { try { ctx.resume(); } catch (e) {} });
+            audios.forEach(function (el) {
+                try {
+                    if (el.__wasPlaying) { el.__wasPlaying = false; el.play().catch(function () {}); }
+                } catch (e) {}
+            });
+        }
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) { suspendAll(); } else { resumeAll(); }
+        });
+        window.addEventListener('pagehide', suspendAll);
+    })();
+    </script>
     <script src="gameData.js?v=18"></script>
     <script src="musicEngine.js?v=18"></script>
     <script src="gameEngine.js?v=18"></script>
     <script src="uiSystem.js?v=18"></script>
     <script src="main.js?v=18"></script>
+
+<div id="bootFallback" style="display:none;position:fixed;inset:0;z-index:9999;background:#0b0b0b;color:#eee;padding:40px 24px;font:14px/1.9 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;text-align:center">
+  <p style="font-size:17px;font-weight:700;margin:0 0 10px">游戏没能启动</p>
+  <p style="margin:0 0 6px">请用 Chrome 或 Edge 打开本页，并按 <b>Ctrl + F5</b> 强制刷新。</p>
+  <p style="margin:0 0 6px">如果仍然打不开，可能是浏览器拦截了脚本或音频。</p>
+  <p id="bootDetail" style="margin:18px 0 0;color:#8a8a8a;font-size:12px;word-break:break-all"></p>
+</div>
+<script>
+/* 3 秒内没有渲染出标题界面时给出可读的失败提示，便于定位问题 */
+setTimeout(function () {
+    var canvas = document.getElementById('gameCanvas');
+    var start = document.getElementById('startScreen');
+    var canvasReady = canvas && canvas.width > 0 && canvas.height > 0;
+    var menuVisible = start && start.offsetParent !== null;
+    if (canvasReady || menuVisible) return;
+    var box = document.getElementById('bootFallback');
+    if (!box) return;
+    box.style.display = 'block';
+    var detail = document.getElementById('bootDetail');
+    if (detail) {
+        detail.textContent = 'URL: ' + location.href + ' · 视口: ' + window.innerWidth + '×' + window.innerHeight;
+    }
+}, 3000);
+</script>
 </body>
 </html>
